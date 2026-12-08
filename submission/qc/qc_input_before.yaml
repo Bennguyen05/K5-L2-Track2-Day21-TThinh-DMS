@@ -1,0 +1,10 @@
+# Lượt trước khi sửa. Chỉ có c1 (bản dựng lại, xem report.md) và c3. Thiếu c2 và bản độc lập c1.
+# Các tầng không cộng mẫu số với nhau. Lỗi event được đếm ở tầng B_events, không đếm lại ở tầng frame state.
+layers:
+  - {name: A_state_frames, sample_n: 960, confirmed_errors: 0}
+  - {name: A_landmark_points, sample_n: 400, confirmed_errors: 200}   # 4 ảnh c3 x 50 điểm, 7 skeleton chưa vào group
+  - {name: B_events, sample_n: 5, confirmed_errors: 3, critical_unresolved: 0}   # 3 event + 2 event bị bỏ sót ở c3; lỗi: c1 yawn 29 frame, c3 yawn 55-84 bỏ sót, c3 nhắm mắt 472-479 bỏ sót
+permission_ok: true
+reference_ok: true
+coverage_ok: false     # thiếu c2 và bản độc lập c1
+review_complete: true

@@ -1,0 +1,200 @@
+{
+  "clips": {
+    "g03-c1": {
+      "frames": 480,
+      "observed": 480,
+      "exports": [
+        "day21-g03-state-g03-c1.zip!annotations.xml"
+      ],
+      "task_id": 18,
+      "segments": [
+        [
+          18,
+          0,
+          479
+        ]
+      ],
+      "driver_id": "drv-g03",
+      "modality": "synthetic_rgb",
+      "scenario_tags": "fatigue"
+    },
+    "g03-c2": {
+      "frames": 480,
+      "observed": 469,
+      "exports": [
+        "day21-g03-state-g03-c2.zip!annotations.xml"
+      ],
+      "task_id": 27,
+      "segments": [
+        [
+          27,
+          0,
+          479
+        ]
+      ],
+      "driver_id": "drv-g03",
+      "modality": "simulated_gray",
+      "scenario_tags": "distraction"
+    },
+    "g03-c3": {
+      "frames": 480,
+      "observed": 480,
+      "exports": [
+        "day21-g03-state-g03-c3.zip!annotations.xml"
+      ],
+      "task_id": 34,
+      "segments": [
+        [
+          34,
+          0,
+          479
+        ]
+      ],
+      "driver_id": "drv-g03",
+      "modality": "synthetic_rgb",
+      "scenario_tags": "occlusion"
+    }
+  },
+  "image_tasks": [
+    {
+      "source": "day21-g03-landmark-g03-c1.zip!annotations.xml",
+      "task_id": 19,
+      "job_id": null,
+      "segments": [
+        [
+          19,
+          0,
+          3
+        ]
+      ],
+      "images": 4
+    },
+    {
+      "source": "day21-g03-landmark-g03-c2.zip!annotations.xml",
+      "task_id": 28,
+      "job_id": null,
+      "segments": [
+        [
+          28,
+          0,
+          3
+        ]
+      ],
+      "images": 4
+    },
+    {
+      "source": "day21-g03-landmark-g03-c3.zip!annotations.xml",
+      "task_id": 35,
+      "job_id": null,
+      "segments": [
+        [
+          35,
+          0,
+          3
+        ]
+      ],
+      "images": 4
+    }
+  ],
+  "tool": "dms_lab 1.1.0",
+  "guideline_version": "dms-lab-v1.1",
+  "config": "/sessions/rcw-01r5eu5pyjmg5athnpnexkt8/mnt/AI20K/K5-L2-Track2-Day21-TThinh-DMS/config/lab.yaml",
+  "schema_sha256": {
+    "taxonomy": "fc5e00b931a45aa2199c5e158bd8734f415e50337c225bab0ca303db5dc906aa",
+    "skeleton": "2432717682291199c4ccca8267427db2965f23f8a93298f582e71913e861c40f"
+  },
+  "manifest_dir": "/sessions/rcw-01r5eu5pyjmg5athnpnexkt8/mnt/AI20K/K5-L2-Track2-Day21-TThinh-DMS/data/manifests",
+  "manifest_sha256": {
+    "clips.csv": "1cd8a9d3deb2aafb4f824fced733ccd016876136869fb5a1b53158a1823c6c28",
+    "frame_map.csv": "6991cc00c14f241ecb98e3f0a6c48f90e3d6991e82f2c46b74af6a3dd45b95d5",
+    "assignments.csv": "5f4c2f1b9ec3ea0620ad06c8bb4c60f8cc458fdb8db21ec1b1133683df55c902"
+  },
+  "inputs": [
+    {
+      "source": "day21-g03-landmark-g03-c1.zip!annotations.xml",
+      "sha256": "7e337c760b2ed14cc8095f9b9c7cc7efd44d472bd01e57cf4ebbff4ce8f90fdc",
+      "kind": "images",
+      "task_id": 19,
+      "job_id": null,
+      "task_name": "day21-g03-landmark-g03-c1",
+      "frames": [
+        0,
+        3
+      ]
+    },
+    {
+      "source": "day21-g03-landmark-g03-c2.zip!annotations.xml",
+      "sha256": "f326f85aadfb26b4e6953ee4e5d9c0649d9311edc9ecc7c1add3c95dbd3aeaa9",
+      "kind": "images",
+      "task_id": 28,
+      "job_id": null,
+      "task_name": "day21-g03-landmark-g03-c2",
+      "frames": [
+        0,
+        3
+      ]
+    },
+    {
+      "source": "day21-g03-landmark-g03-c3.zip!annotations.xml",
+      "sha256": "45b52050bf8ac6e6d5d2e948922b765a22c7e290b0699edbc5cf4165589b8ffe",
+      "kind": "images",
+      "task_id": 35,
+      "job_id": null,
+      "task_name": "day21-g03-landmark-g03-c3",
+      "frames": [
+        0,
+        3
+      ]
+    },
+    {
+      "source": "day21-g03-state-g03-c1.zip!annotations.xml",
+      "sha256": "bdfdc7379805fe4559f580ca1417fa6e1a23a7d81ce2b9879c6ec698280dc8a2",
+      "kind": "video",
+      "task_id": 18,
+      "job_id": null,
+      "task_name": "day21-g03-state-g03-c1",
+      "frames": [
+        0,
+        479
+      ]
+    },
+    {
+      "source": "day21-g03-state-g03-c2.zip!annotations.xml",
+      "sha256": "a3ca65044012819d08902c1be2031416246a8bb6a616087aba689219e9b67b99",
+      "kind": "video",
+      "task_id": 27,
+      "job_id": null,
+      "task_name": "day21-g03-state-g03-c2",
+      "frames": [
+        0,
+        479
+      ]
+    },
+    {
+      "source": "day21-g03-state-g03-c3.zip!annotations.xml",
+      "sha256": "83e2ff3118ac5efecf852153a640e8e100fe661ff9984daba487f1d7bebac0ba",
+      "kind": "video",
+      "task_id": 34,
+      "job_id": null,
+      "task_name": "day21-g03-state-g03-c3",
+      "frames": [
+        0,
+        479
+      ]
+    }
+  ],
+  "counts": {
+    "states": 1440,
+    "events": 5,
+    "unknown": 11,
+    "landmarks": 600,
+    "faces": 12
+  },
+  "issues": [],
+  "blocked": false,
+  "raw_exports_modified": false,
+  "not_exported": {
+    "clips": [],
+    "images": []
+  }
+}

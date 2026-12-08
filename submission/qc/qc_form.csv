@@ -1,0 +1,55 @@
+layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
+A,A1,g03-c1,,pass,,"[nháp từ check, cần soát] reports/after: 0 error, normalize issues=0, không có SCHEMA_ENUM",,,1cd8a9d3deb2
+A,A2,g03-c1,,,,,,,1cd8a9d3deb2
+A,A3,g03-c1,,,,,,,1cd8a9d3deb2
+A,A4,g03-c1,,pass,,"[nháp từ check, cần soát] clips.csv: modality=synthetic_rgb",,,1cd8a9d3deb2
+A,A5,g03-c1,,pass,,"[nháp từ check, cần soát] không có UNKNOWN_NO_REASON; trường unknown/occluded đều có review_reason",,,1cd8a9d3deb2
+A,A6,g03-c1,,pass,,"[nháp từ check, cần soát] reports/after không có BAD_GROUP, MISSING_POINT_ID, SCHEMA_ENUM",,,1cd8a9d3deb2
+A,A7,g03-c1,,pass,,"[nháp từ check, cần soát] agreement.json: NME ≈ 0,0068 giữa hai người gán độc lập, 0 điểm sai",,,1cd8a9d3deb2
+A,A8,g03-c1,,pass,,"[nháp từ check, cần soát] không có MISSING_DRIVER, NO_PERMISSION; driver_id=drv-g03; permission_ref trong clips.csv",,,1cd8a9d3deb2
+B,B1,g03-c1,,pass,,"[nháp từ check, cần soát] không có EVENT_RANGE",,,1cd8a9d3deb2
+B,B2,g03-c1,,pass,EVENT_DURATION-a8b41f56ee,"[nháp từ check, cần soát] before: yawn 126-154 chỉ 29 frame bị cờ, đã sửa; after không còn EVENT_DURATION mức error",,,1cd8a9d3deb2
+B,B3,g03-c1,,,,,,,1cd8a9d3deb2
+B,B4,g03-c1,,,,,,,1cd8a9d3deb2
+B,B5,g03-c1,,pass,,"[nháp từ check, cần soát] agreement.json: event F1=1.0, state frame_error_rate=0",,,1cd8a9d3deb2
+B,B6,g03-c1,,pass,EVENT_DURATION-e86fe7f212,"[nháp từ check, cần soát] eyes_closed 466-479 chạm biên, partial_event, ghi pending",,,1cd8a9d3deb2
+B,B7,g03-c1,,pass,,"[nháp từ check, cần soát] reports/after không có EVENT_STATE_CONFLICT",,,1cd8a9d3deb2
+A,A6,g03-c1r,,pass,,"[nháp từ check, cần soát] reports/after không có cờ cấu trúc ở ảnh LaPa (group, 7 cụm, 50 ID)",,,1cd8a9d3deb2
+A,A7,g03-c1r,,,,,,,1cd8a9d3deb2
+A,A8,g03-c1r,,pass,,"[nháp từ check, cần soát] permission_ref=lapa-licence-teaching; face_uid=g03-c1r-drv; chỉ gán mặt được chỉ định",,,1cd8a9d3deb2
+A,A1,g03-c2,,pass,,"[nháp từ check, cần soát] reports/after: 0 error, normalize issues=0, không có SCHEMA_ENUM",,,1cd8a9d3deb2
+A,A2,g03-c2,,,,,,,1cd8a9d3deb2
+A,A3,g03-c2,,,,,,,1cd8a9d3deb2
+A,A4,g03-c2,,pass,,"[nháp từ check, cần soát] clips.csv: modality=simulated_gray, không gọi là NIR",,,1cd8a9d3deb2
+A,A5,g03-c2,,pass,,"[nháp từ check, cần soát] không có UNKNOWN_NO_REASON; trường unknown/occluded đều có review_reason",,,1cd8a9d3deb2
+A,A6,g03-c2,,pass,,"[nháp từ check, cần soát] reports/after không có BAD_GROUP, MISSING_POINT_ID, SCHEMA_ENUM",,,1cd8a9d3deb2
+A,A7,g03-c2,,,,,,,1cd8a9d3deb2
+A,A8,g03-c2,,pass,,"[nháp từ check, cần soát] không có MISSING_DRIVER, NO_PERMISSION; driver_id=drv-g03; permission_ref trong clips.csv",,,1cd8a9d3deb2
+B,B1,g03-c2,,pass,,"[nháp từ check, cần soát] không có EVENT_RANGE",,,1cd8a9d3deb2
+B,B2,g03-c2,,pass,,"[nháp từ check, cần soát] events.csv: phone 99-128 đủ 30 frame",,,1cd8a9d3deb2
+B,B3,g03-c2,,,,,,,1cd8a9d3deb2
+B,B4,g03-c2,,,,,,,1cd8a9d3deb2
+B,B5,g03-c2,,n/a,,"[nháp từ check, cần soát] chỉ c1 có bản gán độc lập",,,1cd8a9d3deb2
+B,B6,g03-c2,,pass,,"[nháp từ check, cần soát] không có cờ EVENT_UNKNOWN/partial",,,1cd8a9d3deb2
+B,B7,g03-c2,,pass,,"[nháp từ check, cần soát] reports/after không có EVENT_STATE_CONFLICT",,,1cd8a9d3deb2
+A,A6,g03-c2r,,pass,,"[nháp từ check, cần soát] reports/after không có cờ cấu trúc ở ảnh LaPa (group, 7 cụm, 50 ID)",,,1cd8a9d3deb2
+A,A7,g03-c2r,,,,,,,1cd8a9d3deb2
+A,A8,g03-c2r,,pass,,"[nháp từ check, cần soát] permission_ref=lapa-licence-teaching; face_uid=g03-c2r-drv; chỉ gán mặt được chỉ định",,,1cd8a9d3deb2
+A,A1,g03-c3,,pass,,"[nháp từ check, cần soát] reports/after: 0 error, normalize issues=0, không có SCHEMA_ENUM",,,1cd8a9d3deb2
+A,A2,g03-c3,,,,,,,1cd8a9d3deb2
+A,A3,g03-c3,,pass,,"[nháp từ check, cần soát] khẩu trang: mouth=occluded, yawn_event=unknown; tay che mắt: occluded; kính râm: unknown; đều kèm review_reason=occlusion (chưa nhất quán, cần soát từng đoạn)",,,1cd8a9d3deb2
+A,A4,g03-c3,,pass,,"[nháp từ check, cần soát] clips.csv: modality=synthetic_rgb",,,1cd8a9d3deb2
+A,A5,g03-c3,,pass,,"[nháp từ check, cần soát] không có UNKNOWN_NO_REASON; trường unknown/occluded đều có review_reason",,,1cd8a9d3deb2
+A,A6,g03-c3,,pass,BAD_GROUP-e27de02bb4,"[nháp từ check, cần soát] 4 BAD_GROUP và 2 VISIBILITY_MIN (P30, P42 ở f00319) đã sửa; f00178 mattrai occluded/hand giữ nguyên",,,1cd8a9d3deb2
+A,A7,g03-c3,,,,,,,1cd8a9d3deb2
+A,A8,g03-c3,,pass,,"[nháp từ check, cần soát] không có MISSING_DRIVER, NO_PERMISSION; driver_id=drv-g03; permission_ref trong clips.csv",,,1cd8a9d3deb2
+B,B1,g03-c3,,pass,,"[nháp từ check, cần soát] không có EVENT_RANGE",,,1cd8a9d3deb2
+B,B2,g03-c3,,pass,EVENT_STATE_CONFLICT-31a93815ea,"[nháp từ check, cần soát] before: yawn 55-84 và nhắm mắt 472-479 bị cờ, đã sửa; after chỉ còn pending partial_event",,,1cd8a9d3deb2
+B,B3,g03-c3,,,,,,,1cd8a9d3deb2
+B,B4,g03-c3,,,,,,,1cd8a9d3deb2
+B,B5,g03-c3,,n/a,,"[nháp từ check, cần soát] chỉ c1 có bản gán độc lập",,,1cd8a9d3deb2
+B,B6,g03-c3,,pass,EVENT_DURATION-bdbab9a9af,"[nháp từ check, cần soát] eyes_closed 472-479 chạm biên, partial_event, ghi pending; đoạn kính râm/khẩu trang để unknown",,,1cd8a9d3deb2
+B,B7,g03-c3,,pass,,"[nháp từ check, cần soát] reports/after không có EVENT_STATE_CONFLICT",,,1cd8a9d3deb2
+A,A6,g03-c3r,,pass,,"[nháp từ check, cần soát] reports/after không có cờ cấu trúc ở ảnh LaPa (group, 7 cụm, 50 ID)",,,1cd8a9d3deb2
+A,A7,g03-c3r,,,,,,,1cd8a9d3deb2
+A,A8,g03-c3r,,pass,,"[nháp từ check, cần soát] permission_ref=lapa-licence-teaching; face_uid=g03-c3r-drv; chỉ gán mặt được chỉ định",,,1cd8a9d3deb2

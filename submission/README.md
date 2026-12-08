@@ -2,7 +2,7 @@
 
 ## Phiên bản
 
-Phần A được thực hiện với CVAT 2.81.0, toolkit `dms_lab` 1.1.0, guideline `dms-lab-v1.1` và Python 3.13.0. Preflight xác nhận đăng nhập và hai định dạng export CVAT 1.1. Phiên bản máy B/C chờ xác nhận.
+Phần A được thực hiện với CVAT 2.81.0, toolkit `dms_lab` 1.1.0, guideline `dms-lab-v1.1` và Python 3.13.0. Preflight xác nhận đăng nhập và hai định dạng export CVAT 1.1. Máy C dùng CVAT 2.84.0 (chạy từ thư mục `cvat` v2.84.0, C cần xác nhận lại bằng `docker ps`), `dms_lab` 1.1.0, guideline `dms-lab-v1.1` và Python 3.13.5. Phiên bản máy B chờ xác nhận.
 
 ## Chạy lại
 
@@ -38,4 +38,19 @@ Lệnh `qc` dùng hai YAML số liệu do C lập từ kết quả review. Quy t
 |---|---|
 | A | Gán video c1 và 4 ảnh landmark, sửa nhãn sau khi xem cờ QC, kiểm tra lại export và viết báo cáo cùng README. |
 | B | Phần được giao gồm gán c2, gán độc lập c1 (`-r2`) và phân xử bất đồng. Chờ B xác nhận phần đã làm. |
-| C | Phần được giao gồm gán c3, gom ZIP, chuẩn hóa, kiểm tra, đo đồng thuận và tổng hợp QC. Chờ C xác nhận phần đã làm. |
+| C | Gán video c3 và 4 ảnh landmark (3 ảnh tổng hợp, 1 ảnh LaPa), sửa 6 lỗi mức error sau lượt `check` đầu, gom ZIP của cả nhóm, làm sạch tên tài khoản và email trong ZIP của C, chạy `normalize`, `check` và `compare`, lập `review_log.csv`, `qc_form.csv`, hai tệp số liệu QC và `qc_summary.json`. |
+
+## Lượt gom và QC của C
+
+C gom ZIP của A, B và C vào `exports/before`, `exports/after`, `exports/overlap`, rồi chạy lại từ đúng các ZIP đã làm sạch (ZIP của C đã bỏ tên tài khoản và email trong `<owner>`; bản gốc nằm ngoài Git). `exports/before` chỉ có c1 (bản dựng lại) và c3, xem mục giới hạn trong `report.md`.
+
+```powershell
+python -m dms_lab normalize --input exports/before --out work/before
+python -m dms_lab check --input work/before --out reports/before
+python -m dms_lab normalize --input exports/after --out work/after
+python -m dms_lab check --input work/after --out reports/after
+python -m dms_lab normalize --input exports/overlap --out work/overlap
+python -m dms_lab compare --ref work/after --pred work/overlap --intersect --out qc/agreement.json
+python -m dms_lab qc --form-template qc/qc_form.csv
+python -m dms_lab qc --input qc/qc_input_after.yaml --before qc/qc_input_before.yaml --out qc/qc_summary.json
+```
