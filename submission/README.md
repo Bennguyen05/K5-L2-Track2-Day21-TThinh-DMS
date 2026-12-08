@@ -2,23 +2,31 @@
 
 ## Phiên bản
 
-Phần A được thực hiện với CVAT 2.81.0, toolkit `dms_lab` 1.1.0, guideline `dms-lab-v1.1` và Python 3.13.0. Preflight xác nhận đăng nhập và hai định dạng export CVAT 1.1. Máy C dùng CVAT 2.84.0 (chạy từ thư mục `cvat` v2.84.0, C cần xác nhận lại bằng `docker ps`), `dms_lab` 1.1.0, guideline `dms-lab-v1.1` và Python 3.13.5. Phiên bản máy B chờ xác nhận.
+Phần A được thực hiện với CVAT 2.81.0, toolkit `dms_lab` 1.1.0, guideline `dms-lab-v1.1` và Python 3.13.0. Preflight xác nhận đăng nhập và hai định dạng export CVAT 1.1. Máy B dùng CVAT 2.74.1, `dms_lab` 1.1.0, guideline `dms-lab-v1.1` và Python 3.12.10. Máy C dùng CVAT 2.84.0 (chạy từ thư mục `cvat` v2.84.0, C cần xác nhận lại bằng `docker ps`), `dms_lab` 1.1.0, guideline `dms-lab-v1.1` và Python 3.13.5.
 
 ## Chạy lại
 
-Chạy từ gốc repo. Sau khi cài dependencies và giải nén gói g03, người gán có thể kiểm tra môi trường và tạo task của mình. Dưới đây là các lệnh cho A.
+Chạy từ gốc repo. Sau khi cài dependencies và giải nén gói g03, từng thành viên kiểm tra môi trường và tạo task của mình. Dưới đây là các lệnh cho A và B.
 
 ```powershell
 python -m dms_lab prepare --manifest data/manifests/clips.csv --out data/prepared --seed 21
 python -m dms_lab preflight --config config/lab.yaml --cvat on
+
+# Thành viên A (c1)
 python -m dms_lab create-tasks --clips c1
 python -m dms_lab create-tasks --clips c1 --apply
 python -m dms_lab export --out exports/before
 # Sau khi review, sửa và Save trên CVAT
 python -m dms_lab export --out exports/after
+
+# Thành viên B (c2 + bản gán độc lập c1-r2)
+python -m dms_lab create-tasks --clips c2 --apply
+python -m dms_lab create-tasks --clips c1 --replica 2 --apply
+python -m dms_lab export --out exports/before
+python -m dms_lab export --replica 2 --out exports/overlap
 ```
 
-Khi C đã gom các ZIP chỉ chứa nhãn và làm sạch thông tin tài khoản, có thể chạy lại chuẩn hóa và QC từ thư mục bài nộp. Lượt before cần dùng ZIP xuất trước khi sửa. Đo đồng thuận và quyết định QC toàn nhóm sẽ được bổ sung khi B/C hoàn tất.
+Từ các ZIP đã gom và làm sạch thông tin tài khoản trong `submission/exports/`, có thể chạy lại chuẩn hóa, kiểm tra, đo đồng thuận và quyết định QC toàn nhóm:
 
 ```powershell
 python -m dms_lab normalize --input submission/exports/before --out work/before
@@ -37,7 +45,7 @@ Lệnh `qc` dùng hai YAML số liệu do C lập từ kết quả review. Quy t
 | Thành viên | Đóng góp |
 |---|---|
 | A | Gán video c1 và 4 ảnh landmark, sửa nhãn sau khi xem cờ QC, kiểm tra lại export và viết báo cáo cùng README. |
-| B | Phần được giao gồm gán c2, gán độc lập c1 (`-r2`) và phân xử bất đồng. Chờ B xác nhận phần đã làm. |
+| B | Gán video c2 và 4 ảnh landmark (gồm ảnh thật LaPa `g03-c2r`), gán độc lập c1 (`-r2`: video + 3 ảnh tổng hợp), làm sạch thông tin tài khoản trong ZIP, đối chiếu đồng thuận/phân xử c1, rà soát phiếu `qc_form.csv`, bỏ tên thật trong `review_log.csv` và hoàn thiện phần B trong `report.md`. |
 | C | Gán video c3 và 4 ảnh landmark (3 ảnh tổng hợp, 1 ảnh LaPa), sửa 6 lỗi mức error sau lượt `check` đầu, gom ZIP của cả nhóm, làm sạch tên tài khoản và email trong ZIP của C, chạy `normalize`, `check` và `compare`, lập `review_log.csv`, `qc_form.csv`, hai tệp số liệu QC và `qc_summary.json`. |
 
 ## Lượt gom và QC của C
