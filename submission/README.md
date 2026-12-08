@@ -26,7 +26,15 @@ python -m dms_lab export --out exports/before
 python -m dms_lab export --replica 2 --out exports/overlap
 ```
 
-Từ các ZIP đã gom và làm sạch thông tin tài khoản trong `submission/exports/`, có thể chạy lại chuẩn hóa, kiểm tra, đo đồng thuận và quyết định QC toàn nhóm:
+## Các bản ZIP dùng để chấm
+
+- `submission/exports/before/` có 4 ZIP của c1 và c3. ZIP c1 là lượt xuất trung gian sau một số sửa đổi. ZIP c3 là lượt xuất trước khi sửa.
+- `submission/exports/after/` có 6 ZIP cuối của c1, c2 và c3.
+- `submission/exports/overlap/` chứa bản c1 gán độc lập của B.
+
+Hai bộ ZIP c1 trong bài nộp trùng SHA-256 với các bản làm sạch trên máy A ở `exports/before_clean/` và `exports/after_clean/`. Kiểm tra riêng c1 cho **1 error, 1 review** ở `before` và **0 error, 1 review** ở `after`. Xem [báo cáo](report.md) để đối chiếu số liệu và phạm vi kiểm tra của cả nhóm.
+
+Các lệnh dưới đây chạy lại chuẩn hóa, kiểm tra, đo đồng thuận và quyết định QC từ bộ ZIP đã gom.
 
 ```powershell
 python -m dms_lab normalize --input submission/exports/before --out work/before
@@ -35,7 +43,7 @@ python -m dms_lab normalize --input submission/exports/after --out work/after
 python -m dms_lab check --input work/after --out reports/after
 python -m dms_lab normalize --input submission/exports/overlap --out work/overlap
 python -m dms_lab compare --ref work/after --pred work/overlap --intersect --out qc/agreement.json
-python -m dms_lab qc --input qc/qc_input_after.yaml --before qc/qc_input_before.yaml --out qc/qc_summary.json
+python -m dms_lab qc --input submission/qc/qc_input_after.yaml --before submission/qc/qc_input_before.yaml --out qc/qc_summary.json
 ```
 
 Lệnh `qc` dùng hai YAML số liệu do C lập từ kết quả review. Quy trình chạy lại cần gói dữ liệu tại `data/` để toolkit truy cập manifest và frame map theo cấu hình mặc định.
@@ -50,7 +58,7 @@ Lệnh `qc` dùng hai YAML số liệu do C lập từ kết quả review. Quy t
 
 ## Lượt gom và QC của C
 
-C gom ZIP của A, B và C vào `exports/before`, `exports/after`, `exports/overlap`, rồi chạy lại từ đúng các ZIP đã làm sạch (ZIP của C đã bỏ tên tài khoản và email trong `<owner>`; bản gốc nằm ngoài Git). `exports/before` chỉ có c1 (bản dựng lại) và c3, xem mục giới hạn trong `report.md`.
+C gom ZIP của A, B và C vào `exports/before`, `exports/after`, `exports/overlap`, rồi chạy lại từ đúng các ZIP đã làm sạch (ZIP của C đã bỏ tên tài khoản và email trong `<owner>`; bản gốc nằm ngoài Git). `exports/before` có c1 (bản xuất trung gian) và c3, xem mục giới hạn trong `report.md`.
 
 ```powershell
 python -m dms_lab normalize --input exports/before --out work/before

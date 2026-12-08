@@ -12,16 +12,16 @@ Phần dưới đây tổng hợp đầy đủ kết quả đã kiểm chứng c
 
 ## Kết quả kiểm tra của A
 
-| Chỉ số | Lượt trước khi sửa | Lượt cuối |
+| Chỉ số | ZIP `before` hiện tại | ZIP `after` hiện tại |
 |---|---:|---:|
 | Frame state chuẩn hóa | 480 | 480 |
 | Điểm landmark chuẩn hóa | 200 | 200 |
 | Mặt trong task landmark | 4 | 4 |
 | Blocker | 0 | 0 |
-| Cờ mức error | 4 | 0 |
+| Cờ mức error | 1 | 0 |
 | Cờ mức review | 1 | 1 |
 
-Số liệu lượt đầu lấy từ báo cáo kiểm tra cục bộ còn lưu. Hai ZIP lượt đầu trên máy A đã bị xóa sau khi kiểm tra. C cần xác nhận bản sao đã nhận trước khi sửa. Nếu không tìm lại được, ghi rõ ảnh hưởng tới khả năng tái lập kết quả lượt đầu.
+Bảng được tái lập từ hai bộ ZIP c1 trong `submission/exports/`. Lượt `before` hiện tại được xuất sau một số sửa đổi và vẫn có `yawn_event=true` ở frame 126–154. Lượt `after` đặt giá trị này thành `false`. Cả hai lượt đều có một cờ review cho đoạn nhắm mắt 466–479 chạm cuối clip.
 
 ## Kết quả đối chiếu ban đầu của A và phạm vi kiểm tra riêng lẻ
 
@@ -32,7 +32,7 @@ Tổng hợp đối chiếu với bản gán độc lập của B (`qc/agreement
 Nhóm không có đủ export trước khi sửa cho cả 3 clip. Tình trạng từng phần:
 
 - **c3 (C):** `exports/before` là export thật, lấy trước khi sửa nhãn. Lượt này có 6 cờ mức error (4 `BAD_GROUP`, 2 `EVENT_STATE_CONFLICT`).
-- **c1 (A):** hai ZIP lượt đầu đã bị xóa trên máy A sau khi kiểm tra. Hai file `day21-g03-state-g03-c1.zip` và `day21-g03-landmark-g03-c1.zip` trong `exports/before` **không phải export gốc của lượt đầu**. Nhóm kiểm thấy ZIP landmark trùng từng byte với bản cuối, ZIP state chỉ khác `yawn_event` ở đoạn ngáp 126–154 (29 frame). Chạy `check` trên chúng chỉ cho 1 cờ error và 1 cờ review, không khớp ghi nhận cục bộ của A về lượt đầu (4 cờ error, 1 cờ review, gồm hai cờ thiếu thông tin tài xế). Cách tạo hai file này do A xác nhận. Con số lượt đầu của c1 trong báo cáo này chỉ dựa trên ghi nhận cục bộ của A, không tái lập được từ ZIP.
+- **c1 (A):** hai ZIP xuất trước lần sửa đầu tiên đã bị xóa trên máy A. Hai ZIP c1 trong `submission/exports/before/` là lượt xuất trung gian. ZIP landmark trùng từng byte với `after`. Thay đổi nhãn còn lại trong ZIP state là `yawn_event` ở frame 126–154. Lượt xuất đầu tiên từng có 4 cờ error và 1 cờ review theo báo cáo cục bộ còn lưu.
 - **c2 và bản gán độc lập c1 (B):** trong `submission/exports/before/` không gom bản trước sửa của c2 và `-r2`, chỉ nộp bản sau cùng vào `exports/after/` và `exports/overlap/`. Đồng thuận c1 (`qc/agreement.json`) tính trên bản sau cùng của cả hai người (và đã đối chiếu thêm với bản `before` 03:50 của c1).
 
 Hệ quả: số liệu trước/sau của nhóm chỉ đầy đủ cho c3. Với c1 chỉ dùng được như tham khảo, với c2 không có lượt trước. Tỉ lệ lỗi trước/sau không đại diện cho toàn nhóm và không nên diễn giải như mức cải thiện của quy trình review.
@@ -43,7 +43,7 @@ Hệ quả: số liệu trước/sau của nhóm chỉ đầy đủ cho c3. Vớ
 
 | Lượt | Phạm vi | Cờ error | Cờ review |
 |---|---|---:|---:|
-| Trước khi sửa (`reports/before`) | c1 (bản dựng lại) và c3, không có c2 | 7 | 1 |
+| `before` (`reports/before`) | c1 (bản xuất trung gian) và c3, không có c2 | 7 | 1 |
 | Sau khi sửa (`reports/after`) | cả 3 clip, 12 ảnh | 0 | 3 |
 
 Lượt trước có 7 cờ error: 4 `BAD_GROUP` (cả 4 ảnh landmark của c3 chưa gộp group), 2 `EVENT_STATE_CONFLICT` (c3: ngáp frame 55–84 và nhắm mắt cuối clip 472–479 để `false`) và 1 `EVENT_DURATION` (c1: ngáp 126–154 chỉ 29 frame nhưng để `true`). Cả 7 đã sửa trên CVAT. Lượt sau còn 3 cờ review đều đã có quyết định trong `qc/review_log.csv`: hai đoạn nhắm mắt chạm biên clip (c1 frame 466–479, c3 frame 472–479, ghi `pending` theo guideline 4.2) và ảnh `g03-c3_f00178.png` có mắt trái bị tay che nên `mattrai` đang `occluded` kèm `hand`. Cả ba được xếp `false_positive` vì nhãn đúng guideline.
